@@ -1,0 +1,228 @@
+/* --- css/dashboardstyles.css --- */
+
+/* =========================================
+   1. VARIABLES & RESET (Charte FireGarde)
+   ========================================= */
+:root {
+    --primary: #003366; /* Bleu Marine Pompier */
+    --accent: #ce1126;  /* Rouge Pompier */
+    --light: #f8f9fa;   /* Fond gris clair */
+    --white: #ffffff;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--dark);
+    background-color: var(--light);
+    line-height: 1.6;
+    padding-top: 90px; /* Espace pour le header fixe */
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. HEADER
+   ========================================= */
+.header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0 30px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Partie Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo .icon {
+    height: 40px;
+    width: auto;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Partie Utilisateur */
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.username {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.95rem;
+}
+
+/* Bouton Déconnexion */
+.logout-btn {
+    background-color: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+}
+
+.logout-btn:hover {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+/* =========================================
+   3. CONTENU PRINCIPAL (Main)
+   ========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.main {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.welcome {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--gray);
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+}
+
+/* =========================================
+   4. GRILLE DE BOUTONS (Dashboard)
+   ========================================= */
+.buttons-grid {
+    display: grid;
+    /* Créé automatiquement des colonnes (min 250px) */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+/* Style des cartes / boutons */
+.dashboard-btn {
+    background-color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-align: center;
+    border-top: 4px solid transparent; /* Prêt pour l'effet hover */
+    height: 100%; /* Pour que toutes les cartes aient la même hauteur */
+}
+
+/* Texte dans le bouton */
+.dashboard-btn span {
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Images/Icones dans le bouton */
+.btn-icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+/* EFFETS AU SURVOL (HOVER) */
+.dashboard-btn:hover {
+    transform: translateY(-8px); /* La carte monte légèrement */
+    box-shadow: var(--hover-shadow);
+    border-top-color: var(--accent); /* Barre rouge apparait en haut */
+}
+
+.dashboard-btn:hover .btn-icon {
+    transform: scale(1.1); /* L'icône grossit un peu */
+}
+
+.dashboard-btn:hover span {
+    color: var(--accent); /* Le texte devient rouge */
+}
+
+/* =========================================
+   5. RESPONSIVE (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    .header {
+        padding: 0 20px;
+        height: 70px;
+    }
+
+    body {
+        padding-top: 80px;
+    }
+
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+
+    .username {
+        display: none; /* On cache le nom sur mobile pour gagner de la place */
+    }
+
+    .welcome {
+        font-size: 1.8rem;
+    }
+
+    .buttons-grid {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+        gap: 20px;
+    }
+
+    .dashboard-btn {
+        flex-direction: row; /* Icône à gauche, texte à droite sur mobile */
+        padding: 20px;
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+    }
+}

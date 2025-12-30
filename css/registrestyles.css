@@ -1,0 +1,184 @@
+/* --- css/style.css --- */
+
+/* 1. VARIABLES & RESET */
+:root {
+    --primary: #003366; /* Bleu Marine Pompier */
+    --accent: #ce1126;  /* Rouge Pompier */
+    --light: #f8f9fa;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --radius: 8px;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--dark);
+    line-height: 1.6;
+    background-color: var(--light);
+}
+
+/* 2. STYLE SPECIFIQUE PAGE DE CONNEXION/INSCRIPTION */
+body.login-page {
+    background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.8)), url('../assets/background-pompier.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* 3. COMPOSANT CARTE */
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 500px; /* Légèrement plus large pour l'inscription */
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    border-top: 5px solid var(--accent);
+}
+
+/* 4. TYPOGRAPHIE & LOGOS */
+.header h1 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.header p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.logos { margin-bottom: 20px; }
+.logo-sdis {
+    height: 80px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* 5. FORMULAIRE & INPUTS */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Note : J'ai ajouté 'select' ici pour qu'il soit identique aux inputs */
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+/* 6. BOUTONS */
+.btn {
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: transform 0.2s, opacity 0.2s;
+    width: 100%;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.btn-connexion {
+    background-color: var(--primary);
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-inscription {
+    background-color: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    margin-top: 10px;
+}
+
+.btn-effacer {
+    background-color: transparent;
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-top: 5px;
+    text-decoration: underline;
+    width: auto;
+}
+.btn-effacer:hover { color: var(--accent); }
+
+/* 7. MESSAGES D'ERREUR & FOOTER */
+.error-msg {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 15px;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.forgot-password:hover { color: var(--accent); }
+
+.footer {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    color: var(--gray);
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+/* --- 8. NOUVEAU : STYLE SPECIFIQUE INSCRIPTION (Ligne Nom/Prénom) --- */
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+.form-row input {
+    width: 100%; /* S'adapte au flex container */
+}
+
+/* Responsive pour mobile : empiler les champs */
+@media (max-width: 480px) {
+    .form-row { flex-direction: column; gap: 15px; }
+}
+
+/* --- 9. NOUVEAU : MESSAGE SUCCES --- */
+.alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #10b981;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}

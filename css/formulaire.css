@@ -1,0 +1,378 @@
+/* =========================================
+   1. VARIABLES & CONFIGURATION
+   ========================================= */
+:root {
+    /* Palette de couleurs */
+    --primary: #003366;       /* Bleu Marine Pompier */
+    --primary-light: #004080; /* Bleu plus clair pour survol */
+    --accent: #ce1126;        /* Rouge Pompier */
+    --accent-hover: #b00e20;  /* Rouge plus foncé */
+
+    /* Couleurs neutres */
+    --bg-body: #f0f4f8;       /* Gris-bleu très pâle (plus moderne que blanc) */
+    --white: #ffffff;
+    --dark: #1e293b;          /* Texte principal */
+    --gray: #64748b;          /* Texte secondaire */
+    --border: #e2e8f0;        /* Bordures subtiles */
+
+    /* Effets */
+    --shadow-soft: 0 4px 20px -2px rgba(0, 51, 102, 0.08); /* Ombre douce bleutée */
+    --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --radius: 16px;           /* Arrondis plus prononcés */
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Animation d'apparition au chargement */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--dark);
+    background-color: var(--bg-body);
+    /* Image de fond subtile ou motif */
+    background-image: radial-gradient(#e0e7ff 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.6;
+    padding-top: 100px; /* Espace pour le header */
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. HEADER (Effet Verre / Glassmorphism)
+   ========================================= */
+.header {
+    background: rgba(255, 255, 255, 0.85); /* Semi-transparent */
+    backdrop-filter: blur(12px);          /* Flou d'arrière-plan */
+    -webkit-backdrop-filter: blur(12px);  /* Pour Safari */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0 30px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo .icon {
+    height: 45px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.username {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.95rem;
+    background-color: rgba(0, 51, 102, 0.05);
+    padding: 8px 16px;
+    border-radius: 50px; /* Forme de pilule */
+}
+
+/* Bouton Déconnexion Stylisé */
+.logout-btn {
+    background-color: var(--white);
+    color: var(--accent);
+    border: 2px solid rgba(206, 17, 38, 0.2);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(206, 17, 38, 0.2);
+}
+
+/* =========================================
+   3. CONTENU PRINCIPAL
+   ========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    animation: fadeIn 0.6s ease-out; /* Animation d'entrée */
+}
+
+.main {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.welcome {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--gray);
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+    font-weight: 400;
+}
+
+/* =========================================
+   4. GRILLE DASHBOARD (Cartes Modernes)
+   ========================================= */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.dashboard-btn {
+    background-color: var(--white);
+    border: 1px solid var(--white); /* Bordure invisible par défaut */
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    cursor: pointer;
+    text-decoration: none; /* Pour les liens <a> */
+
+    /* Ombre sophistiquée */
+    box-shadow: var(--shadow-soft);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Effet rebond */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Petite barre de couleur décorative en haut */
+.dashboard-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.dashboard-btn:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(0, 51, 102, 0.1);
+}
+
+.dashboard-btn:hover::before {
+    opacity: 1;
+}
+
+.dashboard-btn span {
+    font-family: var(--font-main);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    transition: color 0.3s;
+}
+
+.btn-icon {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    /* Ombre portée légère sous l'icône */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.dashboard-btn:hover .btn-icon {
+    transform: scale(1.15) rotate(3deg);
+}
+
+/* =========================================
+   5. FORMULAIRES (Design "Clean")
+   ========================================= */
+.form-card {
+    background-color: var(--white);
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 50px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    text-align: left;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* En-tête du formulaire */
+.form-card h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.form-card p {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Champs (Inputs & Selects) */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 18px; /* Plus d'espace interne */
+    border: 2px solid #e2e8f0; /* Bordure grise claire */
+    border-radius: 10px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: var(--dark);
+    background-color: #f8fafc; /* Fond très légèrement gris */
+    transition: all 0.3s ease;
+}
+
+/* État Focus (Quand on clique) */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary); /* Devient bleu */
+    background-color: var(--white); /* Devient blanc pur */
+    box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1); /* Halo bleu */
+    transform: translateY(-2px); /* Monte légèrement */
+}
+
+/* Bouton Submit (Action Principale) */
+.btn-submit {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 51, 102, 0.3);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 51, 102, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* Bouton Retour */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--gray);
+    text-decoration: none;
+    font-weight: 600;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--primary);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateX(-3px);
+}
+
+/* Alertes / Messages */
+.alert {
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: fadeIn 0.4s ease-out;
+}
+.alert-success { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.alert-error { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+/* =========================================
+   6. RESPONSIVE (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    .header { padding: 0 20px; height: 70px; }
+    .logo h1 { font-size: 1.1rem; }
+    .username { display: none; }
+
+    .main { padding: 20px 0; }
+
+    .dashboard-btn {
+        flex-direction: row;
+        padding: 20px;
+        text-align: left;
+        justify-content: flex-start;
+    }
+    .dashboard-btn span { font-size: 1rem; }
+    .btn-icon { width: 40px; height: 40px; }
+
+    .form-card { padding: 30px 20px; }
+}
